@@ -2,6 +2,34 @@
 
 Script JavaScript qui crée une carte interactive des villes, joueurs, alliances et temples à partir d'une note Grepolis.
 
+## Installation
+
+Le code complet se trouve dans [`mapInGrepo_Tampermonkey.user.js`](mapInGrepo_Tampermonkey.user.js). Choisis l'une des deux méthodes suivantes.
+
+### Méthode 1 — Lancer le script depuis la console
+
+1. Ouvre Grepolis dans le navigateur et entre dans ton monde.
+2. Ouvre les outils de développement (`F12`), puis l'onglet **Console**.
+3. Copie tout le contenu de [`mapInGrepo_Tampermonkey.user.js`](mapInGrepo_Tampermonkey.user.js), colle-le dans la console et exécute-le.
+
+Cette méthode est temporaire : le script ne sera pas conservé après le rechargement de la page. Il faudra le coller et l'exécuter à nouveau dans chaque page où tu veux l'utiliser. Si le navigateur bloque le collage, suis les instructions affichées dans la console.
+
+### Méthode 2 — Installer le script avec Tampermonkey (recommandée)
+
+Installe d'abord l'extension [Tampermonkey depuis son site officiel](https://www.tampermonkey.net/), puis suis les trois étapes :
+
+1. Ouvre le tableau de bord Tampermonkey et clique sur le bouton **+** pour créer un nouveau script.
+
+   ![Étape 1 : créer un nouveau script Tampermonkey](image/TamperMonkey/Etape%201.png)
+
+2. Remplace le modèle de code par tout le contenu de [`mapInGrepo_Tampermonkey.user.js`](mapInGrepo_Tampermonkey.user.js), puis enregistre avec `Ctrl+S`.
+
+   ![Étape 2 : ajouter le code et l'enregistrer](image/TamperMonkey/Etape%202.png)
+
+3. Vérifie que **Map in Grepolis** apparaît dans la liste des scripts installés et qu'il est activé. Ouvre ensuite Grepolis et recharge la page.
+
+   ![Étape 3 : script installé et activé](image/TamperMonkey/Etape%203.png)
+
 ## Tutoriel
 
 ### Étape 1 — Ouvrir les notes
@@ -45,7 +73,7 @@ Le nom du bloc (`yellow`, `blue`, `red`, `green`, `orange`, `purple`, `pink`, `c
 
 ### Étape 5 — Interagir avec une ville
 
-Clique sur un marqueur de ville pour ouvrir la ville dans Grepolis et accéder à ses actions. Tu peux aussi zoomer avec les boutons `+` et `−`, réinitialiser le zoom ou déplacer la carte par glisser-déposer.
+Clique sur un marqueur de ville pour ouvrir la ville dans Grepolis et accéder à ses actions. Tu peux zoomer avec les boutons `+` et `−` ou la molette de la souris, réinitialiser le zoom et déplacer la carte par glisser-déposer.
 
 ![Étape 5 : interaction avec une ville sur la carte](image/tuto/Etape%205.png)
 
@@ -63,9 +91,11 @@ param{
 ```
 
 - `AllTowns = true` affiche aussi les villes qui ne sont pas explicitement sélectionnées.
-- `ViewVF = true` affiche les villes fantômes (VF). Avec `AllTowns = true`, la légende permet de masquer ou réafficher le reste des villes.
+- `ViewVF = true` affiche les villes fantômes (VF).
 - `TownsSize` règle la taille des marqueurs de ville; les marqueurs de temple sont deux fois plus grands.
-- `showLegend = false` masque la légende. L'ancien nom `showLegende` reste accepté.
+- `showLegend = false` masque la légende.
+
+Quand `AllTowns = true`, utilise la case « Reste des villes » dans la légende pour les masquer ou les réafficher.
 
 ![Étape 6 : paramètres AllTowns et ViewVF](image/tuto/Etape%206.png)
 
@@ -73,7 +103,7 @@ param{
 
 ### Note vide : afficher toutes les villes
 
-Une note dont le titre commence par `map` peut rester vide : la carte affiche alors automatiquement toutes les villes normales du monde. Les villes fantômes restent contrôlées par `ViewVF`. Pour afficher des temples, ajoute leurs liens BBCode dans la note.
+Une note dont le titre commence par `map` peut rester vide : la carte affiche alors automatiquement toutes les villes normales du monde. Les villes fantômes restent contrôlées par `ViewVF`.
 
 ![Carte produite à partir d'une note vide](image/Map%20note%20vide.png)
 
@@ -125,13 +155,13 @@ orange{
 | `AllTowns` | `false` | Affiche aussi les villes qui ne sont pas explicitement sélectionnées. Une note sans sélection affiche toutes les villes normales. |
 | `ViewVF` | `false` | Affiche les villes fantômes. |
 | `TownsSize` | `1.15` | Taille des marqueurs de ville. Les temples sont deux fois plus grands. |
-| `showLegend` | `true` | Affiche la légende. `showLegende` reste accepté pour les anciennes notes. |
+| `showLegend` | `true` | Affiche ou masque la légende. |
 
 Dans un bloc de couleur, `LegendName = "Nom"` regroupe les entrées de cette couleur sous un seul nom dans la légende.
 
 ## Carte
 
-- La carte couvre les secteurs 22 à 77.
+- La carte couvre les mers de la 22 à la 77.
 - Les marqueurs de joueurs, alliances, villes et temples reprennent les liens et profils du jeu.
 - Les noms des secteurs gardent une taille lisible pendant le zoom.
 - Les données du monde doivent être disponibles dans la session Grepolis.
