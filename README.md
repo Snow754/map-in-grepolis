@@ -165,3 +165,11 @@ Dans un bloc de couleur, `LegendName = "Nom"` regroupe les entrées de cette cou
 - Les marqueurs de joueurs, alliances, villes et temples reprennent les liens et profils du jeu.
 - Les noms des secteurs gardent une taille lisible pendant le zoom.
 - Les données du monde doivent être disponibles dans la session Grepolis.
+
+## Crédits
+
+- [GrepolisMap](https://github.com/Turun/GrepolisMap) — données de décalage des emplacements de ville adaptées depuis [`offset_data.rs`](https://github.com/Turun/GrepolisMap/blob/master/src/model/offset_data.rs). Ce projet est sous licence MIT; la notice de copyright et de licence est conservée dans le script.
+- [Grepolis](https://www.grepolis.com/) — jeu et données du monde utilisés par la carte.
+- [Tampermonkey](https://www.tampermonkey.net/) — gestionnaire utilisé pour installer et exécuter la version userscript.
+
+Le script n'utilise pas d'autre bibliothèque JavaScript externe.
