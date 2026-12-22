@@ -98,8 +98,6 @@
         // CARTE DES VILLES GREPOLIS
         // =====================================================
 
-        const PLAYER_ID = "4281786";
-
         // Fermeture d'une ancienne version
         if (window.__GP_PLAYER_MAP_CLOSE__) {
             window.__GP_PLAYER_MAP_CLOSE__();
@@ -119,7 +117,7 @@
             );
         }
 
-        const initialTitle = `Carte des villes - Joueur ${PLAYER_ID}`;
+        const initialTitle = "Carte des villes";
         const windowTypeName = "GP_PLAYER_MAP_OVERLAY";
         const windowTypeKey = `TYPE_${windowTypeName}`;
 
@@ -185,77 +183,84 @@
         }
 
         nativeContent.id = "gpwnd_player_map";
+        nativeContent.style.padding = "0";
+        nativeContent.style.overflow = "hidden";
         nativeContent.innerHTML = `
-          <div id="player_map_container" class="game_inner_box">
-            <div class="game_border">
-              <div class="game_border_top"></div>
-              <div class="game_border_bottom"></div>
-              <div class="game_border_left"></div>
-              <div class="game_border_right"></div>
-              <div class="game_border_corner corner1"></div>
-              <div class="game_border_corner corner2"></div>
-              <div class="game_border_corner corner3"></div>
-              <div class="game_border_corner corner4"></div>
-
-              <div class="game_header bold">
-                Carte des villes
-                <span id="count" style="float:right">Chargement...</span>
-              </div>
-
-              <div class="game_body" style="padding:7px;display:flex;gap:10px;align-items:flex-start">
-                <div class="mapwrap" id="mapwrap" style="position:relative;flex:0 0 auto">
-                  <div id="map-zoom-controls" role="group" aria-label="Contrôles du zoom" style="
-                    position:absolute;
-                    top:8px;
-                    right:8px;
-                    z-index:2;
-                    display:flex;
-                    gap:4px;
-                    padding:4px;
-                    border:1px solid #4f3a20;
-                    background:#fff1c2;
-                  ">
-                    <button type="button" id="map-zoom-out" title="Dézoomer" aria-label="Dézoomer">−</button>
-                    <button type="button" id="map-zoom-reset" title="Réinitialiser le zoom">100%</button>
-                    <button type="button" id="map-zoom-in" title="Zoomer" aria-label="Zoomer">+</button>
-                  </div>
-                  <svg id="map" viewBox="0 0 700 700"
-                       preserveAspectRatio="none"></svg>
-                  <div class="tooltip" id="tooltip" style="
-                    position:absolute;
-                    z-index:2147483647;
-                    display:none;
-                    pointer-events:none;
-                    max-width:280px;
-                    padding:6px 9px;
-                    border:1px solid #4f3a20;
-                    border-radius:2px;
-                    background:#fff1c2;
-                    color:#1d1b16;
-                    box-shadow:2px 2px 5px rgba(0,0,0,.45);
-                    font-size:12px;
-                    font-weight:700;
-                    box-sizing:border-box;
-                    white-space:normal;
-                    overflow-wrap:anywhere;
-                    line-height:1.35;
-                  "></div>
-                </div>
-                <div id="map-legend" style="
-                  width:170px;
-                  min-width:170px;
-                  max-height:620px;
-                  overflow-y:auto;
-                  border:1px solid #8b7446;
+          <div id="player_map_container" style="
+            display:flex;
+            flex-direction:column;
+            width:100%;
+            height:100%;
+            min-height:0;
+            box-sizing:border-box;
+          ">
+            <div id="map-layout" style="
+              display:flex;
+              flex:1;
+              gap:10px;
+              align-items:flex-start;
+              min-height:0;
+              padding:7px;
+              box-sizing:border-box;
+              overflow:auto;
+            ">
+              <div class="mapwrap" id="mapwrap" style="position:relative;flex:0 0 auto">
+                <div id="map-zoom-controls" role="group" aria-label="Contrôles du zoom" style="
+                  position:absolute;
+                  top:8px;
+                  right:8px;
+                  z-index:2;
+                  display:flex;
+                  gap:4px;
+                  padding:4px;
+                  border:1px solid #4f3a20;
                   background:#fff1c2;
-                  padding:6px;
+                ">
+                  <button type="button" id="map-zoom-out" title="Dézoomer" aria-label="Dézoomer">−</button>
+                  <button type="button" id="map-zoom-reset" title="Réinitialiser le zoom">100%</button>
+                  <button type="button" id="map-zoom-in" title="Zoomer" aria-label="Zoomer">+</button>
+                </div>
+                <svg id="map" viewBox="0 0 700 700"
+                     preserveAspectRatio="none"></svg>
+                <div class="tooltip" id="tooltip" style="
+                  position:absolute;
+                  z-index:2147483647;
+                  display:none;
+                  pointer-events:none;
+                  max-width:280px;
+                  padding:6px 9px;
+                  border:1px solid #4f3a20;
+                  border-radius:2px;
+                  background:#fff1c2;
+                  color:#1d1b16;
+                  box-shadow:2px 2px 5px rgba(0,0,0,.45);
+                  font-size:12px;
+                  font-weight:700;
                   box-sizing:border-box;
+                  white-space:normal;
+                  overflow-wrap:anywhere;
+                  line-height:1.35;
                 "></div>
               </div>
-
-              <div class="game_list_footer" id="footer">
-                Chargement des données du monde...
-              </div>
+              <div id="map-legend" style="
+                width:170px;
+                min-width:170px;
+                max-height:100%;
+                overflow-y:auto;
+                border:1px solid #8b7446;
+                background:#fff1c2;
+                padding:6px;
+                box-sizing:border-box;
+              "></div>
+            </div>
+            <div class="game_list_footer" id="footer" style="
+              height:auto;
+              min-height:0;
+              padding:2px 6px;
+              line-height:16px;
+              box-sizing:border-box;
+            ">
+              Chargement des données du monde...
             </div>
           </div>
         `;
@@ -295,12 +300,7 @@
             ]);
 
             if (!mapConfig.length) {
-                mapConfig.push({
-                    type: "player",
-                    color: "yellow",
-                    name: "Joueur actuel",
-                    id: PLAYER_ID
-                });
+                param.AllTowns = true;
             }
 
             const configuredTowns = mapConfig.filter(
@@ -611,7 +611,7 @@
             // Taille de la fenêtre basée sur la grille fixe
             // Réserve l'espace du panneau de légende uniquement s'il est visible.
             const chromeWidth = param.showLegend ? 194 : 14;
-            const chromeHeight = 142;
+            const chromeHeight = 70;
 
             const desiredWindowWidth = spanX + chromeWidth;
             const desiredWindowHeight = spanY + chromeHeight;
@@ -635,18 +635,44 @@
             wnd.setWidth(String(windowWidth));
             wnd.setHeight(String(windowHeight));
 
-            const gameBody = $("#player_map_container .game_body");
-            if (gameBody) {
-                gameBody.style.justifyContent = param.showLegend
-                    ? "flex-start"
-                    : "center";
-                gameBody.style.alignItems = param.showLegend
-                    ? "flex-start"
-                    : "center";
+            const mapLayout = $("#map-layout");
+            const mapLegend = $("#map-legend");
+            if (!mapLayout || !mapLegend) {
+                throw new Error("La zone de la carte ou sa légende est introuvable.");
             }
+            mapLayout.style.justifyContent = param.showLegend
+                ? "flex-start"
+                : "center";
+            mapLayout.style.alignItems = param.showLegend
+                ? "flex-start"
+                : "center";
+            mapLegend.hidden = !param.showLegend;
 
-            const availableMapWidth = windowWidth - chromeWidth;
-            const availableMapHeight = windowHeight - chromeHeight;
+            await new Promise((resolve) =>
+                window.requestAnimationFrame(resolve)
+            );
+
+            const layoutStyles = window.getComputedStyle(mapLayout);
+            const horizontalPadding =
+                Number.parseFloat(layoutStyles.paddingLeft) +
+                Number.parseFloat(layoutStyles.paddingRight);
+            const verticalPadding =
+                Number.parseFloat(layoutStyles.paddingTop) +
+                Number.parseFloat(layoutStyles.paddingBottom);
+            const legendWidth = param.showLegend
+                ? mapLegend.getBoundingClientRect().width +
+                    Number.parseFloat(layoutStyles.columnGap)
+                : 0;
+
+            const availableMapWidth =
+                mapLayout.clientWidth - horizontalPadding - legendWidth - 2;
+            const availableMapHeight =
+                mapLayout.clientHeight - verticalPadding - 2;
+            if (availableMapWidth <= 0 || availableMapHeight <= 0) {
+                throw new Error(
+                    "La fenêtre est trop petite pour afficher la carte."
+                );
+            }
             const displayScale = Math.min(
                 availableMapWidth / spanX,
                 availableMapHeight / spanY
@@ -1264,10 +1290,6 @@
             // 9. STATISTIQUES ET INFORMATIONS
             // =================================================
 
-            const islandCount = new Set(
-                towns.map((town) => `${town.x},${town.y}`)
-            ).size;
-
             const totalPoints = towns.reduce(
                 (sum, town) => sum + (town.points || 0),
                 0
@@ -1277,9 +1299,6 @@
                     temples.length === 1 ? "temple" : "temples"
                 }`
                 : "";
-
-            $("#count").textContent =
-                `${towns.length} villes${templeCountLabel} · ${islandCount} îles`;
 
             $("#footer").textContent =
                 `${towns.length} villes${templeCountLabel} | ` +
@@ -1367,8 +1386,13 @@
                         isCustom: true,
                         isGhostTown: true
                     });
+                }
+
+                if (param.AllTowns) {
                     legendEntries.set("special:other-towns", {
-                        name: "Reste des villes",
+                        name: mapConfig.length
+                            ? "Reste des villes"
+                            : "Toutes les villes",
                         color: "grey",
                         isCustom: true,
                         isRemainingTowns: true
@@ -1514,7 +1538,6 @@
 
             const message = error?.message || String(error);
 
-            $("#count").textContent = "Erreur";
             $("#footer").textContent = message;
 
             alert(
